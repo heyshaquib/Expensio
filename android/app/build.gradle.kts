@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.expensio.app"
+    namespace = "dev.heyshaquib.expensio"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // Pick a unique app ID for your app
-        applicationId = "com.expensio.app"
+        applicationId = "dev.heyshaquib.expensio"
         minSdk = 26
         targetSdk = 35
         versionCode = flutter.versionCode

@@ -1,4 +1,4 @@
-package com.expensio.app
+package dev.heyshaquib.expensio
 
 import io.flutter.embedding.android.FlutterActivity
 
