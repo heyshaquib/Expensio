@@ -31,8 +31,9 @@ Since it is free and open-source software, Expensio does not use any cloud serve
 ## Getting Started
 
 > [!IMPORTANT]
-> This is the SHA-256 fingerprint of Expensio's signing key to verify downloaded APKs which are signed by us:
-> `E2:EE:E6:AD:2D:1F:CB:F9:B9:34:E1:9D:7C:AF:4A:5D:4B:81:59:1A:6B:65:52:81:CC:F4:01:C1:45:81:64:13`
+> These are the SHA-1 and SHA-256 fingerprints of Expensio's signing key to verify downloaded APKs which are signed by us:
+> **SHA-256:** `94:B3:E0:58:29:4D:08:2A:25:5B:97:67:CC:F4:62:15:9E:13:4D:79:88:C0:8E:4B:27:6B:26:08:30:54:5B:A1`
+> **SHA-1:** `5A:70:5C:58:72:15:5A:97:A2:42:60:72:44:31:24:64:7B:B8:D4:FE`
 
 ### Prerequisites
 
