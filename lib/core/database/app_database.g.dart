@@ -1551,10 +1551,7 @@ final class $$CategoriesTableReferences
   static MultiTypedResultKey<$TransactionsTable, List<TransactionEntity>>
   _transactionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.transactions,
-    aliasName: $_aliasNameGenerator(
-      db.categories.id,
-      db.transactions.categoryId,
-    ),
+    aliasName: 'categories__id__transactions__category_id',
   );
 
   $$TransactionsTableProcessedTableManager get transactionsRefs {
@@ -1572,7 +1569,7 @@ final class $$CategoriesTableReferences
   static MultiTypedResultKey<$BudgetsTable, List<BudgetEntity>>
   _budgetsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.budgets,
-    aliasName: $_aliasNameGenerator(db.categories.id, db.budgets.categoryId),
+    aliasName: 'categories__id__budgets__category_id',
   );
 
   $$BudgetsTableProcessedTableManager get budgetsRefs {
@@ -1846,7 +1843,7 @@ class $$CategoriesTableTableManager
                   p0
                       .map(
                         (e) => (
-                          e.readTable(table),
+                          e.readTable<$CategoriesTable, CategoryEntity>(table),
                           $$CategoriesTableReferences(db, table, e),
                         ),
                       )
@@ -1865,10 +1862,11 @@ class $$CategoriesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (transactionsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       CategoryEntity,
                       $CategoriesTable,
-                      TransactionEntity
+                      TransactionEntity,
+                      $TransactionsTable
                     >(
                       currentTable: table,
                       referencedTable: $$CategoriesTableReferences
@@ -1880,17 +1878,16 @@ class $$CategoriesTableTableManager
                                 table,
                                 p0,
                               ).transactionsRefs,
-                      referencedItemsForCurrentItem:
-                          (item, referencedItems) => referencedItems.where(
-                            (e) => e.categoryId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'category_id',
                       typedResults: items,
                     ),
                   if (budgetsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       CategoryEntity,
                       $CategoriesTable,
-                      BudgetEntity
+                      BudgetEntity,
+                      $BudgetsTable
                     >(
                       currentTable: table,
                       referencedTable: $$CategoriesTableReferences
@@ -1902,10 +1899,8 @@ class $$CategoriesTableTableManager
                                 table,
                                 p0,
                               ).budgetsRefs,
-                      referencedItemsForCurrentItem:
-                          (item, referencedItems) => referencedItems.where(
-                            (e) => e.categoryId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'category_id',
                       typedResults: items,
                     ),
                 ];
@@ -1963,9 +1958,7 @@ final class $$TransactionsTableReferences
   $$TransactionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $CategoriesTable _categoryIdTable(_$AppDatabase db) =>
-      db.categories.createAlias(
-        $_aliasNameGenerator(db.transactions.categoryId, db.categories.id),
-      );
+      db.categories.createAlias('transactions__category_id__categories__id');
 
   $$CategoriesTableProcessedTableManager? get categoryId {
     final $_column = $_itemColumn<String>('category_id');
@@ -2270,7 +2263,9 @@ class $$TransactionsTableTableManager
                   p0
                       .map(
                         (e) => (
-                          e.readTable(table),
+                          e.readTable<$TransactionsTable, TransactionEntity>(
+                            table,
+                          ),
                           $$TransactionsTableReferences(db, table, e),
                         ),
                       )
@@ -2358,9 +2353,7 @@ final class $$BudgetsTableReferences
   $$BudgetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $CategoriesTable _categoryIdTable(_$AppDatabase db) =>
-      db.categories.createAlias(
-        $_aliasNameGenerator(db.budgets.categoryId, db.categories.id),
-      );
+      db.categories.createAlias('budgets__category_id__categories__id');
 
   $$CategoriesTableProcessedTableManager get categoryId {
     final $_column = $_itemColumn<String>('category_id')!;
@@ -2592,7 +2585,7 @@ class $$BudgetsTableTableManager
                   p0
                       .map(
                         (e) => (
-                          e.readTable(table),
+                          e.readTable<$BudgetsTable, BudgetEntity>(table),
                           $$BudgetsTableReferences(db, table, e),
                         ),
                       )
@@ -2775,8 +2768,12 @@ class $$SettingsTableTableManager
                   p0
                       .map(
                         (e) => (
-                          e.readTable(table),
-                          BaseReferences(db, table, e),
+                          e.readTable<$SettingsTable, SettingEntity>(table),
+                          BaseReferences<
+                            _$AppDatabase,
+                            $SettingsTable,
+                            SettingEntity
+                          >(db, table, e),
                         ),
                       )
                       .toList(),
